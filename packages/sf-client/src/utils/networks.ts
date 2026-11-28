@@ -7,7 +7,6 @@ import {
     filecoin,
     filecoinCalibration,
     mainnet,
-    polygonZkEvm,
     sepolia,
 } from 'viem/chains';
 
@@ -18,7 +17,6 @@ export const NETWORKS: { [key: number]: string } = {
     421614: 'arbitrum-sepolia',
     43114: 'avalanche-mainnet',
     43113: 'avalanche-fuji',
-    1101: 'polygon-zkevm-mainnet',
     314: 'filecoin-mainnet',
     314159: 'filecoin-calibration',
 };
@@ -30,7 +28,6 @@ export const CHAINS: { [key: number]: Chain } = {
     421614: arbitrumSepolia,
     43114: avalanche,
     43113: avalancheFuji,
-    1101: polygonZkEvm,
     314: filecoin,
     314159: filecoinCalibration,
 };
@@ -42,7 +39,6 @@ export const networkNames = [
     'arbitrum-one',
     'avalanche-fuji',
     'avalanche-mainnet',
-    'polygon-zkevm-mainnet',
     'filecoin-calibration',
     'filecoin-mainnet',
 ] as const;
@@ -68,7 +64,6 @@ const contractEnvironments = [
     'arbitrum-sepolia',
     'arbitrum-one',
     'avalanche-mainnet',
-    'polygon-zkevm-mainnet',
     'filecoin-mainnet',
 ] as const;
 type Environment = (typeof environments)[number];
@@ -94,7 +89,6 @@ const DEPLOYMENT_PATH_MAP: Record<Environment, Partial<NetworkMap>> = {
         'arbitrum-sepolia': 'arbitrum-sepolia',
         'arbitrum-one': 'arbitrum-one',
         'avalanche-mainnet': 'avalanche-mainnet',
-        'polygon-zkevm-mainnet': 'polygon-zkevm-mainnet',
         'filecoin-mainnet': 'filecoin-mainnet',
     },
 };
