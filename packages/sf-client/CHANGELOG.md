@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.212](https://github.com/secured-finance/sf-sdk/compare/v0.2.0-beta.211...v0.2.0-beta.212) (2026-11-30)
+
+
+### Features
+
+* remove polygon zkevm from supported networks [SF-1572] ([2ca8f19](https://github.com/secured-finance/sf-sdk/commit/2ca8f1940140bb87a05a25aa7bb7a7d535debce3))
+
+
+
+
+
 # [0.2.0-beta.211](https://github.com/secured-finance/sf-sdk/compare/v0.2.0-beta.210...v0.2.0-beta.211) (2026-11-25)
 
 

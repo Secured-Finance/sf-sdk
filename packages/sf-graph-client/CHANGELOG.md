@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.212](https://github.com/secured-finance/sf-sdk/compare/v0.2.0-beta.211...v0.2.0-beta.212) (2026-11-30)
+
+
+### Bug Fixes
+
+* stop redirection to the default subgraph if that network does not support the subgraph [SF-1572] ([0b28074](https://github.com/secured-finance/sf-sdk/commit/0b280746c28c4027be2f6896046f2bf8862c6d65))
+
+
+
+
+
 # [0.2.0-beta.209](https://github.com/secured-finance/sf-sdk/compare/v0.2.0-beta.208...v0.2.0-beta.209) (2026-10-23)
 
 

@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.212](https://github.com/Secured-Finance/sf-sdk/compare/v0.2.0-beta.211...v0.2.0-beta.212) (2026-11-30)
+
+
+### Bug Fixes
+
+* stop redirection to the default subgraph if that network does not support the subgraph [SF-1572] ([0b28074](https://github.com/Secured-Finance/sf-sdk/commit/0b280746c28c4027be2f6896046f2bf8862c6d65))
+
+
+### Features
+
+* remove polygon zkevm from supported networks [SF-1572] ([2ca8f19](https://github.com/Secured-Finance/sf-sdk/commit/2ca8f1940140bb87a05a25aa7bb7a7d535debce3))
+
+
+
+
+
 # [0.2.0-beta.211](https://github.com/Secured-Finance/sf-sdk/compare/v0.2.0-beta.210...v0.2.0-beta.211) (2026-11-25)
 
 
