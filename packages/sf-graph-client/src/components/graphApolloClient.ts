@@ -1,8 +1,10 @@
 /* eslint-disable no-console */
 import {
     ApolloClient,
+    ApolloLink,
     InMemoryCache,
     NormalizedCacheObject,
+    Observable,
 } from '@apollo/client';
 import { GraphApolloLink } from '@graphprotocol/client-apollo';
 
@@ -22,74 +24,70 @@ import * as GraphClientDev from '../graphclients/development/.graphclient';
 const environments = ['development', 'staging', 'production'] as const;
 type Environments = (typeof environments)[number];
 
-const getGraphClient = (network = 'none') => {
-    let GraphClient;
-    let sfEnv: Environments | undefined;
-    let sfNetwork: string;
+type GraphClient = ConstructorParameters<typeof GraphApolloLink>[0];
 
+const graphClients: Record<
+    Environments,
+    Partial<Record<string, GraphClient>>
+> = {
+    development: {
+        sepolia: GraphClientDev,
+        // 'arbitrum-sepolia': GraphClientDevArb,
+    },
+    staging: {
+        sepolia: GraphClientStg,
+        // 'arbitrum-sepolia': GraphClientStgArb,
+    },
+    production: {
+        mainnet: GraphClientMainnet,
+        sepolia: GraphClientSepolia,
+        'arbitrum-one': GraphClientArbitrumOne,
+        // 'arbitrum-sepolia': GraphClientArbitrumSepolia,
+        'filecoin-mainnet': GraphClientFilecoinMainnet,
+    },
+};
+
+const getEnvironment = (): Environments => {
     switch (process.env.SF_ENV) {
         case 'development':
-            sfEnv = 'development';
-            sfNetwork = network;
-            if (network === 'sepolia') {
-                GraphClient = GraphClientDev;
-            }
-            // else if (network === 'arbitrum-sepolia') {
-            //     GraphClient = GraphClientDevArb;
-            // }
-            else {
-                GraphClient = GraphClientDev;
-                sfNetwork = 'sepolia';
-                console.warn(`${network} is not a supported network.`);
-            }
-            break;
-
         case 'staging':
-            sfEnv = 'staging';
-            sfNetwork = network;
-            if (network === 'sepolia') {
-                GraphClient = GraphClientStg;
-            }
-            // else if (network === 'arbitrum-sepolia') {
-            //     GraphClient = GraphClientStgArb;
-            // }
-            else {
-                GraphClient = GraphClientStg;
-                sfNetwork = 'sepolia';
-                console.warn(`${network} is not a supported network.`);
-            }
-            break;
-
-        case 'production':
+            return process.env.SF_ENV;
         default:
-            sfEnv = 'production';
-            sfNetwork = network;
-            if (network === 'mainnet') {
-                GraphClient = GraphClientMainnet;
-            } else if (network === 'sepolia') {
-                GraphClient = GraphClientSepolia;
-            } else if (network === 'arbitrum-one') {
-                GraphClient = GraphClientArbitrumOne;
-            }
-            // else if (network === 'arbitrum-sepolia') {
-            //     GraphClient = GraphClientArbitrumSepolia;
-            // }
-            else if (network === 'filecoin-mainnet') {
-                GraphClient = GraphClientFilecoinMainnet;
-            } else {
-                GraphClient = GraphClientMainnet;
-                sfNetwork = 'mainnet';
-                console.warn(`${network} is not a supported network.`);
-            }
-            break;
+            return 'production';
     }
+};
 
-    console.info(
-        `You are connecting the ${sfNetwork} data of the Secured Finance ${sfEnv} environment`
-    );
+export const isGraphSupportedNetwork = (network: string): boolean =>
+    graphClients[getEnvironment()][network] !== undefined;
+
+const getGraphClient = (network: string) => {
+    const sfEnv = getEnvironment();
+    const GraphClient = graphClients[sfEnv][network];
+
+    if (GraphClient) {
+        console.info(
+            `You are connecting the ${network} data of the Secured Finance ${sfEnv} environment`
+        );
+    } else {
+        console.warn(
+            `${network} is not a supported network in the Secured Finance ${sfEnv} environment.`
+        );
+    }
 
     return GraphClient;
 };
+
+const createUnsupportedNetworkLink = (network: string) =>
+    new ApolloLink(
+        () =>
+            new Observable(observer =>
+                observer.error(
+                    new Error(
+                        `Subgraph is not available for network: ${network}`
+                    )
+                )
+            )
+    );
 
 export interface GraphApolloClientOption {
     network: string;
@@ -98,8 +96,12 @@ export interface GraphApolloClientOption {
 
 export class GraphApolloClient extends ApolloClient<NormalizedCacheObject> {
     constructor({ network, cache }: GraphApolloClientOption) {
+        const GraphClient = getGraphClient(network);
+
         super({
-            link: new GraphApolloLink(getGraphClient(network)),
+            link: GraphClient
+                ? new GraphApolloLink(GraphClient)
+                : createUnsupportedNetworkLink(network),
             cache: cache || new InMemoryCache(),
         });
     }
