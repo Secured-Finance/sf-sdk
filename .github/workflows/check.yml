@@ -8,6 +8,9 @@ jobs:
     name: Validate Pull Request
     runs-on: ubuntu-latest
     if: github.actor != 'secured-finance-machine-user[bot]'
+    permissions:
+      contents: read
+      packages: read
 
     steps:
       - uses: actions/checkout@v3
@@ -19,12 +22,12 @@ jobs:
       - name: Install Dependencies
         run: npm ci
         env:
-          NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
+          NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Bootstrap Repo
         run: npm run bootstrap
         env:
-          NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
+          NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Lint Code
         run: npm run lint:check
