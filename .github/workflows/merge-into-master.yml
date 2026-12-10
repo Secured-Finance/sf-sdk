@@ -15,15 +15,19 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: tibdex/github-app-token@v1
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app_id: ${{ secrets.MACHINE_USER_APP_ID }}
-          private_key: ${{ secrets.MACHINE_USER_PRIVATE_KEY }}
+          client-id: ${{ secrets.MACHINE_USER_CLIENT_ID }}
+          private-key: ${{ secrets.MACHINE_USER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
+
       - uses: actions/checkout@v3
         with:
           fetch-depth: 0
           ref: develop
           token: ${{ steps.generate_token.outputs.token }}
+
       - name: Merge into main
         shell: bash
         run: |
